@@ -1,0 +1,15 @@
+git checkout -b feature/refine-project
+git add .
+git commit -m "feat: improve project logic and input"
+git add .
+git commit -m "fix: refine output and edge cases"
+
+git checkout main
+"csharp-ro21 — projects and refinements" | Out-File -FilePath README.md -Encoding utf8
+git add README.md
+git commit -m "docs: update README before merge"
+
+git merge feature/refine-project -m "Merge feature/refine-project into main"
+git branch -d feature/refine-project
+git push -u origin main
+git log --oneline --graph -n 8
